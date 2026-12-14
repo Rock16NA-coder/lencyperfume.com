@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lency Perfumes | Luxury Fragrances</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #d6b36a;
+  --black: #090909;
+  --glass: rgba(255,255,255,0.07);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #090909;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10,10,10,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(214,179,106,.2);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-size: 13px;
+}
+
+nav a:hover { color: var(--gold); }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.gold-btn {
+  background: linear-gradient(135deg,#f3d99b,#b58a3c);
+  color: #111;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.gold-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 25px #d6b36a55;
+}
+
+.hero {
+  min-height: 570px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1800')
+    center/cover;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero small {
+  color: var(--gold);
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(48px,8vw,90px);
+  line-height: 1;
+  margin: 25px 0;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  color: #ccc;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+section { padding: 75px 7%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title small {
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.section-title h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 48px;
+  margin-top: 10px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+}
+
+.product {
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(20px);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: .4s;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background: #222;
+}
+
+.product-info { padding: 20px; }
+
+.product h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 25px;
+}
+
+.product p {
+  color: #aaa;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 19px;
+  margin: 15px 0;
+  font-weight: 600;
+}
+
+.product button { width: 100%; }
+
+.about {
+  background: linear-gradient(135deg,#17130d,#080808);
+  text-align: center;
+}
+
+.about p {
+  max-width: 750px;
+  margin: auto;
+  color: #ccc;
+  line-height: 2;
+}
+
+.glass-box {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.15);
+  backdrop-filter: blur(20px);
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.account-area {
+  max-width: 450px;
+  margin: auto;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #555;
+  background: rgba(255,255,255,.08);
+  color: white;
+  outline: none;
+}
+
+input:focus { border-color: var(--gold); }
+
+.account-area button { margin-top: 12px; width: 100%; }
+
+#cartItems {
+  color: #ddd;
+  line-height: 2;
+  margin: 20px 0;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #444;
+  padding: 12px 0;
+}
+
+.cart-line button {
+  background: transparent;
+  color: #ff7777;
+  border: none;
+}
+
+.contact {
+  text-align: center;
+  background: #100e0a;
+}
+
+.contact p { margin: 12px; color: #ccc; }
+
+.contact a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  font-size: 12px;
+  border-top: 1px solid #333;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 200;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  border-radius: 40px;
+  box-shadow: 0 5px 25px #25d36666;
+  font-weight: bold;
+}
+
+@media(max-width:700px) {
+  header { padding: 15px 5%; }
+  .logo { font-size: 23px; }
+  nav { gap: 10px; }
+  nav a { font-size: 10px; }
+  .hero { min-height: 500px; padding: 70px 7%; }
+  section { padding: 55px 5%; }
+  .section-title h2 { font-size: 38px; }
+}
+
+@media(max-width:420px) {
+  nav a:nth-child(2) { display:none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LENCY.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#cart">Cart 🛍️ <span id="cartCount">0</span></a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <small>THE ART OF LUXURY</small>
+    <h1>Wear Your <span>Elegance.</span></h1>
+    <p>
+      Discover exceptional fragrances that define your personality.
+      Experience luxury, confidence and unforgettable elegance
+      with Lency Perfumes.
+    </p>
+    <a href="#shop"><button class="gold-btn">EXPLORE COLLECTION</button></a>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="section-title">
+    <small>THE LENCY COLLECTION</small>
+    <h2>Our Luxury Perfumes</h2>
+    <p style="color:#aaa">Find your signature fragrance.</p>
+  </div>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-title">
+    <small>OUR PHILOSOPHY</small>
+    <h2>Luxury In Every Drop</h2>
+  </div>
+  <p>
+    Welcome to Lency Perfumes, where fragrance meets elegance.
+    We bring you beautiful scents for every personality and
+    occasion. From timeless classics to modern favourites,
+    your perfect fragrance awaits.
+  </p>
+</section>
+
+<section id="account">
+  <div class="section-title">
+    <small>WELCOME TO LENCY</small>
+    <h2>Customer Account</h2>
+  </div>
+
+  <div class="glass-box account-area">
+    <h3>Create Your Account / Login</h3>
+    <input id="customerName" placeholder="Full Name">
+    <input id="customerEmail" type="email" placeholder="Email Address">
+    <input id="customerPhone" type="tel" placeholder="Phone Number">
+    <button class="gold-btn" onclick="saveAccount()">Continue</button>
+    <p id="accountMessage" style="margin-top:15px;color:#d6b36a"></p>
+  </div>
+</section>
+
+<section id="cart">
+  <div class="section-title">
+    <small>YOUR SELECTION</small>
+    <h2>Shopping Cart</h2>
+  </div>
+
+  <div class="glass-box">
+    <div id="cartItems">Your cart is empty.</div>
+    <h3 id="total" style="color:#d6b36a">Total: GH₵0.00</h3>
+    <br>
+    <input id="deliveryAddress" placeholder="Delivery Location / Address">
+    <button class="gold-btn" onclick="checkout()">
+      ORDER VIA WHATSAPP
+    </button>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <small>LET'S CONNECT</small>
+    <h2>Contact Lency</h2>
+  </div>
+  <p>WhatsApp: <a href="https://wa.me/233592191684">+233 592 191 684</a></p>
+  <p>TikTok: <a href="https://www.tiktok.com/@lencynanaabenafrimpomaa">@lencynanaabenafrimpomaa</a></p>
+  <p>We are always happy to help you find your perfect scent.</p>
+  <br>
+  <a href="https://wa.me/233592191684">
+    <button class="gold-btn">CHAT WITH US ON WHATSAPP</button>
+  </a>
+</section>
+
+<footer>
+  © 2026 LENCY PERFUMES. ALL RIGHTS RESERVED.
+  <p>Luxury is a fragrance. Wear it.</p>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/233592191684"
+   target="_blank">WhatsApp</a>
+
+<script>
+
+// LENCY PERFUMES PRODUCT COLLECTION
+
+const perfumes = [
+  {
+    name:"Coco Chanel",
+    price:1800,
+    image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"
+  },
+  {
+    name:"Coco Mademoisele",
+    price:450,
+    image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"
+  },
+  {
+    name:"N`5 Chanel",
+    price:950,
+    image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"
+  },
+  {
+    name:"Baccarat Rouge 540",
+    price:2200,
+    image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"
+  },
+  {
+    name:"YSL Y Eau de Parfum",
+    price:1100,
+    image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"
+  },
+  {
+    name:"Lattafa Asad",
+    price:350,
+    image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"
+  },
+  {
+    name:"Versace Eros",
+    price:850,
+    image:"https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600"
+  },
+  {
+    name:"Armani Stronger With You",
+    price:1000,
+    image:"https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600"
+  },
+  {
+    name:"Club de Nuit Intense",
+    price:400,
+    image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"
+  },
+  {
+    name:"Tom Ford Oud Wood",
+    price:1800,
+    image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"
+  },
+  {
+    name:"Jean Paul Gaultier Le Male",
+    price:950,
+    image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"
+  },
+  {
+    name:"Carolina Herrera Good Girl",
+    price:1200,
+    image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"
+  }
+];
+
+let cart = [];
+let customer = null;
+
+const productList = document.getElementById("productList");
+
+perfumes.forEach((perfume,index) => {
+  productList.innerHTML += `
+    <div class="product">
+      <img src="${perfume.image}" alt="${perfume.name}"
+           onerror="this.src='https://placehold.co/600x600/17130d/d6b36a?text=Lency+Perfumes'">
+      <div class="product-info">
+        <h3>${perfume.name}</h3>
+        <p>Luxury fragrance | Premium collction</p>
+        <div class="price">GH₵${perfume.price.toLocaleString("en-GH")}</div>
+        <button class="gold-btn" onclick="addToCart(${index})">
+          ADD TO CART
+        </button>
+      </div>
+    </div>
+  `;
+});
+
+function saveAccount() {
+  const name = document.getElementById("customerName").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+
+  if(!name || !email || !phone) {
+    alert("Please complete all account details.");
+    return;
+  }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Please enter a valid email.");
+    return;
+  }
+
+  customer = {name,email,phone};
+
+  document.getElementById("accountMessage").innerText =
+    "Welcome to Lency Perfumes, " + name + "!";
+
+  localStorage.setItem("lencyCustomer",JSON.stringify(customer));
+}
+
+function addToCart(index) {
+  const found = cart.find(item => item.name === perfumes[index].name);
+
+  if(found) {
+    found.quantity++;
+  } else {
+    cart.push({...perfumes[index],quantity:1});
+  }
+
+  updateCart();
+}
+
+function changeQuantity(index,amount) {
+  cart[index].quantity += amount;
+
+  if(cart[index].quantity <= 0) {
+    cart.splice(index,1);
+  }
+
+  updateCart();
+}
+
+function updateCart() {
+  const cartItems = document.getElementById("cartItems");
+  const totalElement = document.getElementById("total");
+
+  let total = 0;
+  let count = 0;
+
+  if(cart.length === 0) {
+    cartItems.innerHTML = "Your cart is empty.";
+  } else {
+    cartItems.innerHTML = cart.map((item,index) => {
+      total += item.price * item.quantity;
+      count += item.quantity;
+
+      return `
+        <div class="cart-line">
+          <div>
+            <strong>${item.name}</strong><br>
+            GH₵${item.price.toLocaleString("en-GH")}
+            × ${item.quantity}
+          </div>
+          <div>
+            <button onclick="changeQuantity(${index},-1)">−</button>
+            ${item.quantity}
+            <button onclick="changeQuantity(${index},1)"
+              style="color:#d6b36a">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("cartCount").innerText = count;
+  totalElement.innerText = "Total: GH₵" +
+    total.toLocaleString("en-GH");
+}
+
+function checkout() {
+  if(cart.length === 0) {
+    alert("Please add a perfume to your cart first.");
+    return;
+  }
+
+  if(!customer) {
+    alert("Please create your customer account first.");
+    document.getElementById("account").scrollIntoView();
+    return;
+  }
+
+  const address =
+    document.getElementById("deliveryAddress").value.trim();
+
+  if(!address) {
+    alert("Please enter your delivery location.");
+    return;
+  }
+
+  let message = "✨ *NEW ORDER - LENCY PERFUMES* ✨\n\n";
+
+  message += "*CUSTOMER DETAILS*\n";
+  message += "Name: " + customer.name + "\n";
+  message += "Email: " + customer.email + "\n";
+  message += "Phone: " + customer.phone + "\n";
+  message += "Delivery: " + address + "\n\n";
+
+  message += "*ORDER DETAILS*\n";
+
+  let total = 0;
+
+  cart.forEach(item => {
+    message += item.name + " x " + item.quantity +
+      " = GH₵" + (item.price * item.quantity) + "\n";
+
+    total += item.price * item.quantity;
+  });
+
+  message += "\n*TOTAL: GH₵" + total + "*\n\n";
+  message += "Please confirm availability and payment details.";
+  message += "\n\nThank you for choosing Lency Perfumes!";
+
+  const whatsappURL =
+    "https://wa.me/233592191684?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL,"_blank");
+}
+
+// Restore customer details on this browser
+const savedCustomer = localStorage.getItem("lencyCustomer");
+
+if(savedCustomer) {
+  customer = JSON.parse(savedCustomer);
+  document.getElementById("customerName").value = customer.name;
+  document.getElementById("customerEmail").value = customer.email;
+  document.getElementById("customerPhone").value = customer.phone;
+  document.getElementById("accountMessage").innerText =
+    "Welcome back, " + customer.name + "!";
+}
+
+updateCart();
+
+</script>
+</body>
+</html>
+
+
+4
